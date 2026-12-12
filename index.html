@@ -1,300 +1,746 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard MBA - Calendario IUB</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;700&display=swap');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Cumpleaños MBA · IUB</title>
+<meta name="description" content="Calendario de cumpleaños del grupo MBA de la IUB">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cumples IUB">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1F3A; --navy-light:#1A3358; --bg:#051121;
+  --gold:#C9992A; --gold-light:#F0C96A; --danger:#ff5c5c;
+  --glass:rgba(255,255,255,.05); --line:rgba(201,153,42,.28);
+  --wa:#25D366; --wa-dark:#128C7E; --success:#2ecc71;
+  --safe-top:env(safe-area-inset-top,0px); --safe-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:#fff;font-family:'DM Sans',system-ui,sans-serif;margin:0;
+  padding:calc(12px + var(--safe-top)) 16px calc(96px + var(--safe-bottom));overscroll-behavior-y:contain}
+button{font-family:inherit;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
+.container{max-width:1200px;margin:0 auto}
+.hidden{display:none!important}
 
-        :root {
-            --navy: #0B1F3A;
-            --navy-light: #1A3358;
-            --gold: #C9992A;
-            --gold-light: #F0C96A;
-            --danger: #ff4d4d;
-            --glass: rgba(255, 255, 255, 0.05);
-            --success: #2ecc71;
-        }
+/* ---------- Encabezado ---------- */
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.topbar img{width:48px;height:48px;border-radius:12px;flex:none;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.brand{min-width:0;flex:1}
+.brand h1{font-family:'Playfair Display',serif;margin:0;color:var(--gold-light);font-size:clamp(1.15rem,4.2vw,1.9rem);line-height:1.15}
+.brand p{margin:2px 0 0;opacity:.6;font-size:.75rem}
+.top-actions{display:flex;gap:8px;flex:none}
+.icon-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--navy);color:var(--gold-light);
+  font-size:1.1rem;display:grid;place-items:center;cursor:pointer;position:relative;transition:transform .15s ease}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn .dot{position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:var(--danger);border:2px solid var(--navy)}
+.pill-btn{height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--gold);background:var(--gold);color:var(--navy);
+  font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
 
-        body { 
-            background: #051121; 
-            color: white; 
-            font-family: 'DM Sans', sans-serif; 
-            margin: 0; 
-            padding: 20px;
-        }
+/* ---------- Banner de cumpleaños hoy (WhatsApp) ---------- */
+.bday-banner{background:linear-gradient(135deg,#0e3b2c,#0B1F3A 70%);border:1px solid var(--wa);border-radius:16px;
+  padding:14px;margin-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.35)}50%{box-shadow:0 0 0 8px rgba(37,211,102,0)}}
+.bday-banner .txt{flex:1;min-width:200px}
+.bday-banner .txt strong{display:block;font-size:1rem;color:#d9ffe7}
+.bday-banner .txt span{font-size:.8rem;opacity:.8}
+.wa-btn{background:var(--wa);color:#05301a;border:none;border-radius:12px;height:46px;padding:0 16px;font-weight:700;font-size:.95rem;
+  display:flex;align-items:center;gap:8px;cursor:pointer;transition:transform .15s ease}
+.wa-btn:active{transform:scale(.96)}
+.wa-btn svg{width:20px;height:20px;fill:currentColor}
+.wa-mini svg{fill:currentColor;flex:none}
+.wa-mini{background:transparent;border:1px solid var(--wa);color:var(--wa);border-radius:10px;height:36px;padding:0 10px;font-size:.78rem;
+  font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.wa-row{display:flex;flex-wrap:wrap;gap:6px;width:100%}
 
-        .container { max-width: 1200px; margin: 0 auto; }
+/* ---------- Dashboard ---------- */
+.dashboard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:18px}
+.widget{background:linear-gradient(135deg,var(--navy-light) 0%,var(--bg) 100%);border:1px solid var(--line);border-radius:14px;padding:16px;
+  text-align:center;box-shadow:0 4px 15px rgba(0,0,0,.3);min-width:0}
+.widget-main{border-color:var(--gold)}
+.widget h3{margin:0;font-size:.68rem;text-transform:uppercase;letter-spacing:1.4px;color:var(--gold);opacity:.85}
+.widget .val{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--gold-light);margin:6px 0;overflow-wrap:anywhere}
+.widget .sub{font-size:.75rem;opacity:.65;overflow-wrap:anywhere}
+#countdown{font-size:2.1rem;font-variant-numeric:tabular-nums}
+.birthday-today{border-color:var(--success)!important}
 
-        /* DASHBOARD WIDGETS */
-        .dashboard {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin-bottom: 30px;
-        }
+/* ---------- Herramientas ---------- */
+.toolbar{position:sticky;top:0;z-index:20;background:linear-gradient(var(--bg) 80%,rgba(5,17,33,0));padding:8px 0 10px;margin:0 -2px}
+.search{display:flex;gap:8px;margin-bottom:10px}
+.search input{flex:1;margin:0}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;scroll-snap-type:x proximity}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--navy);color:#fff;
+  font-size:.8rem;cursor:pointer;scroll-snap-align:start;display:flex;align-items:center;gap:6px}
+.chip .n{background:rgba(201,153,42,.25);color:var(--gold-light);border-radius:999px;padding:1px 7px;font-size:.7rem}
+.chip.active{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700}
+.chip.active .n{background:rgba(11,31,58,.2);color:var(--navy)}
 
-        .widget {
-            background: linear-gradient(135deg, var(--navy-light) 0%, #051121 100%);
-            border: 1px solid rgba(201, 153, 42, 0.3);
-            border-radius: 12px;
-            padding: 20px;
-            text-align: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-        }
+/* ---------- Calendario ---------- */
+.cal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.month-card{background:var(--navy);border-radius:14px;padding:14px;border:1px solid rgba(255,255,255,.06);min-width:0}
+.month-card.current{border-color:var(--gold)}
+.month-name{font-family:'Playfair Display',serif;color:var(--gold-light);border-bottom:1px solid var(--gold);padding-bottom:8px;margin-bottom:10px;
+  font-size:1.1rem;display:flex;justify-content:space-between;align-items:baseline}
+.month-name small{font-family:'DM Sans';font-size:.7rem;color:var(--gold);opacity:.8}
+.empty{font-size:.75rem;opacity:.4;padding:6px 2px}
+.person-row{display:flex;align-items:center;gap:10px;background:var(--glass);padding:8px;border-radius:10px;margin-bottom:8px;min-height:56px}
+.person-row.today{background:rgba(37,211,102,.12);outline:1px solid rgba(37,211,102,.5)}
+.avatar{width:38px;height:38px;flex:none;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:700;font-size:.8rem}
+.p-info{flex:1;min-width:0}
+.p-name{font-size:.88rem;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p-date{font-size:.72rem;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.actions{display:flex;gap:2px;flex:none}
+.btn-icon{background:none;border:none;cursor:pointer;font-size:15px;width:40px;height:40px;border-radius:10px;display:grid;place-items:center}
+.btn-icon:active{background:rgba(255,255,255,.08)}
+.btn-edit{color:var(--gold-light)} .btn-delete{color:var(--danger)} .btn-wa{color:var(--wa)}
+.btn-wa svg{width:18px;height:18px;fill:currentColor}
 
-        .widget-main { grid-column: span 2; border: 1px solid var(--gold); }
+/* ---------- Botón flotante ---------- */
+.fab{position:fixed;right:18px;bottom:calc(18px + var(--safe-bottom));z-index:50;height:56px;padding:0 20px;border-radius:18px;border:none;
+  background:var(--gold);color:var(--navy);font-weight:700;font-size:1rem;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;display:flex;align-items:center;gap:8px}
+.fab:active{transform:scale(.96)}
 
-        .widget h3 { 
-            margin: 0; font-size: 0.7rem; text-transform: uppercase; 
-            letter-spacing: 1.5px; color: var(--gold); opacity: 0.8;
-        }
+/* ---------- Modales (hoja inferior en celular) ---------- */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(5px);z-index:1000;justify-content:center;align-items:center;padding:16px}
+.modal.open{display:flex}
+.modal-content{background:var(--navy-light);padding:24px;border-radius:18px;width:100%;max-width:400px;border:1px solid var(--gold);max-height:90vh;overflow:auto}
+.modal-content h2{color:var(--gold-light);margin:0 0 16px;font-family:'Playfair Display',serif;font-size:1.3rem;text-align:center}
+label{display:block;font-size:.75rem;color:var(--gold-light);margin:0 0 5px;letter-spacing:.3px}
+input,select{width:100%;padding:12px;margin-bottom:14px;background:var(--bg);border:1px solid var(--gold);color:#fff;border-radius:10px;font-size:16px;font-family:inherit}
+.row2{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+.hint{font-size:.7rem;opacity:.6;margin:-8px 0 14px}
+.btn-primary{background:var(--gold);border:none;padding:14px;width:100%;border-radius:12px;font-weight:700;cursor:pointer;color:var(--navy);font-size:1rem}
+.btn-primary:disabled{opacity:.6}
+.btn-ghost{background:none;border:none;color:#aab;width:100%;margin-top:10px;padding:12px;cursor:pointer;font-size:.9rem}
+.error-msg{color:var(--danger);font-size:.8rem;min-height:1em;margin:-6px 0 10px}
+.steps{font-size:.85rem;line-height:1.5;opacity:.9;padding-left:18px}
+.status{font-size:.85rem;background:var(--glass);border-radius:10px;padding:10px;margin-bottom:14px;line-height:1.45}
+.msg-preview{white-space:pre-wrap;font-size:.85rem;background:var(--bg);border:1px dashed var(--wa);border-radius:10px;padding:12px;margin-bottom:14px}
 
-        .widget .val { 
-            font-family: 'Playfair Display', serif; 
-            font-size: 1.8rem; color: var(--gold-light); margin: 5px 0;
-        }
+/* ---------- Aviso y pie ---------- */
+.toast{position:fixed;left:50%;bottom:calc(90px + var(--safe-bottom));transform:translate(-50%,20px);opacity:0;background:#0f2a4a;border:1px solid var(--gold);
+  color:#fff;padding:12px 16px;border-radius:12px;font-size:.88rem;z-index:2000;max-width:calc(100% - 32px);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.offline{background:#3a2a00;border:1px solid var(--gold);color:var(--gold-light);font-size:.78rem;padding:8px 12px;border-radius:10px;margin-bottom:12px}
+footer{text-align:center;font-size:.7rem;opacity:.4;margin-top:24px}
 
-        .widget .sub { font-size: 0.75rem; opacity: 0.6; }
-
-        #countdown { font-size: 2.2rem !important; }
-
-        .birthday-today { border-color: var(--success) !important; animation: pulse 2s infinite; }
-
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.4); }
-            70% { box-shadow: 0 0 0 10px rgba(46, 204, 113, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
-        }
-
-        /* CALENDARIO ESTILOS */
-        .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-        .cal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; }
-        .month-card { background: var(--navy); border-radius: 12px; padding: 15px; border: 1px solid rgba(255,255,255,0.05); }
-        .month-name { font-family: 'Playfair Display', serif; color: var(--gold-light); border-bottom: 1px solid var(--gold); padding-bottom: 8px; margin-bottom: 12px; font-size: 1.1rem; }
-        
-        .person-row { display: flex; align-items: center; background: var(--glass); padding: 8px; border-radius: 8px; margin-bottom: 8px; }
-        .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--gold); color: var(--navy); display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 10px; font-size: 0.75rem; }
-        .actions { display: flex; gap: 5px; margin-left: auto; }
-        .btn-icon { background: none; border: none; cursor: pointer; font-size: 12px; padding: 4px; }
-        .btn-edit { color: var(--gold-light); }
-        .btn-delete { color: var(--danger); }
-
-        /* MODAL */
-        .modal { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(5px); z-index: 1000; justify-content: center; align-items: center; }
-        .modal-content { background: var(--navy-light); padding: 30px; border-radius: 15px; width: 350px; border: 1px solid var(--gold); text-align: center; }
-        .btn-primary { background: var(--gold); border: none; padding: 12px; width: 100%; border-radius: 8px; font-weight: bold; cursor: pointer; color: var(--navy); }
-        input, select { width: 100%; padding: 12px; margin-bottom: 15px; background: #051121; border: 1px solid var(--gold); color: white; border-radius: 6px; box-sizing: border-box; }
-    </style>
+/* ---------- Celular ---------- */
+@media (max-width:760px){
+  body{padding-left:12px;padding-right:12px}
+  .dashboard{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .widget-main{grid-column:span 2;order:-1}
+  .widget{padding:12px}
+  .widget .val{font-size:1.5rem}
+  #countdown{font-size:1.6rem}
+  .cal-grid{grid-template-columns:1fr}
+  .modal{align-items:flex-end;padding:0}
+  .modal-content{max-width:none;border-radius:20px 20px 0 0;border-width:1px 0 0;padding:20px 18px calc(20px + var(--safe-bottom));animation:sheet .25s ease-out}
+  .pill-btn .lbl{display:none}
+  .pill-btn{width:44px;padding:0;justify-content:center}
+}
+@keyframes sheet{from{transform:translateY(40px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-
 <div class="container">
-    <!-- DASHBOARD SUPERIOR -->
-    <div class="dashboard">
-        <div class="widget">
-            <h3>Total Grupo</h3>
-            <div class="val" id="countTotal">0</div>
-            <div class="sub">Compañeros MBA</div>
-        </div>
-        <div class="widget-main widget">
-            <h3 id="nextLabel">Próximo Cumpleaños</h3>
-            <div class="val" id="countdown">--d --h --m --s</div>
-            <div class="sub" id="nextPersonName">Cargando eventos...</div>
-        </div>
-        <div class="widget">
-            <h3>Mes Actual</h3>
-            <div class="val" id="countMonth">0</div>
-            <div class="sub" id="currentMonthName">--</div>
-        </div>
-        <div class="widget" id="todayWidget">
-            <h3>Hoy</h3>
-            <div class="val" id="todayName" style="font-size: 1.2rem; margin: 15px 0;">Nadie cumple hoy</div>
-            <div class="sub">¡Felicítalos! 🥳</div>
-        </div>
-    </div>
 
-    <div class="cal-header">
-        <div>
-            <h1 style="font-family:'Playfair Display'; margin:0; color: var(--gold-light);">Calendario de Cumpleaños</h1>
-            <p style="margin:0; opacity:0.6; font-size:0.8rem;">IUB · Maestría en Administración · 2026</p>
-        </div>
-        <button class="btn-primary" style="width:auto; padding: 10px 20px;" onclick="openModal()">+ Agregar Registro</button>
+  <!-- ENCABEZADO -->
+  <header class="topbar">
+    <img src="icons/logo.png" alt="Logo Cumpleaños IUB" width="48" height="48">
+    <div class="brand">
+      <h1>Calendario de Cumpleaños</h1>
+      <p>IUB · Maestría en Administración · <span id="anio"></span></p>
     </div>
+    <div class="top-actions">
+      <button class="pill-btn hidden" id="btnInstall" title="Instalar aplicación" aria-label="Instalar aplicación">⬇<span class="lbl">Instalar</span></button>
+      <button class="icon-btn" id="btnNotif" title="Notificaciones" aria-label="Notificaciones">🔔<span class="dot hidden" id="notifDot"></span></button>
+      <button class="icon-btn" id="btnUpdate" title="Actualizar aplicación" aria-label="Actualizar aplicación">⟳<span class="dot hidden" id="updateDot"></span></button>
+    </div>
+  </header>
 
-    <div id="calendarGrid" class="cal-grid"></div>
+  <div class="offline hidden" id="offlineBar">Sin conexión: estás viendo los datos guardados en este equipo. Los cambios se enviarán al volver la señal.</div>
+
+  <!-- BANNER: CUMPLEAÑOS HOY + WHATSAPP -->
+  <section class="bday-banner hidden" id="bdayBanner" aria-live="polite">
+    <div class="txt">
+      <strong id="bannerTitle">🎉 Hoy cumple años</strong>
+      <span>Envía la felicitación al grupo de WhatsApp del MBA</span>
+    </div>
+    <button class="wa-btn" id="btnWaGroup">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+      Felicitar en el grupo
+    </button>
+    <div class="wa-row" id="waPrivados"></div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <div class="dashboard">
+    <div class="widget">
+      <h3>Total grupo</h3>
+      <div class="val" id="countTotal">–</div>
+      <div class="sub">Compañeros MBA</div>
+    </div>
+    <div class="widget widget-main">
+      <h3 id="nextLabel">Próximo cumpleaños</h3>
+      <div class="val" id="countdown">--d --h --m --s</div>
+      <div class="sub" id="nextPersonName">Cargando…</div>
+    </div>
+    <div class="widget">
+      <h3>Mes actual</h3>
+      <div class="val" id="countMonth">–</div>
+      <div class="sub" id="currentMonthName">--</div>
+    </div>
+    <div class="widget" id="todayWidget">
+      <h3>Hoy</h3>
+      <div class="val" id="todayName" style="font-size:1.1rem;margin:12px 0">Nadie cumple hoy</div>
+      <div class="sub" id="todaySub">Revisa el próximo 🎈</div>
+    </div>
+  </div>
+
+  <!-- BÚSQUEDA Y MESES -->
+  <div class="toolbar">
+    <div class="search">
+      <input type="search" id="q" placeholder="Buscar compañero…" aria-label="Buscar compañero" autocomplete="off">
+    </div>
+    <div class="chips" id="chips" role="tablist" aria-label="Filtrar por mes"></div>
+  </div>
+
+  <div id="calendarGrid" class="cal-grid"><div class="empty">Cargando calendario…</div></div>
+  <footer>Cumpleaños MBA IUB · <span id="ver">app</span></footer>
 </div>
 
-<!-- Modal -->
-<div class="modal" id="formModal">
-    <div class="modal-content">
-        <h2 id="modalTitle" style="color:var(--gold-light); margin-top: 0;">Gestionar Compañero</h2>
-        <input type="hidden" id="editId">
-        <input type="text" id="name" placeholder="Nombre completo">
-        <select id="month">
-            <option value="0">Enero</option><option value="1">Febrero</option>
-            <option value="2">Marzo</option><option value="3">Abril</option>
-            <option value="4">Mayo</option><option value="5">Junio</option>
-            <option value="6">Julio</option><option value="7">Agosto</option>
-            <option value="8">Septiembre</option><option value="9">Octubre</option>
-            <option value="10">Noviembre</option><option value="11">Diciembre</option>
-        </select>
-        <input type="number" id="day" placeholder="Día" min="1" max="31">
-        <button class="btn-primary" id="btnSave" onclick="saveData()">Guardar Datos</button>
-        <button onclick="closeModal()" style="background:none; border:none; color:gray; width:100%; margin-top:15px; cursor:pointer;">Cerrar</button>
+<button class="fab" id="fab" aria-label="Agregar compañero">＋ <span>Agregar</span></button>
+
+<!-- MODAL: REGISTRO -->
+<div class="modal" id="formModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-content">
+    <h2 id="modalTitle">Agregar compañero</h2>
+    <input type="hidden" id="editId">
+    <label for="name">Nombre completo</label>
+    <input type="text" id="name" placeholder="Ej.: María Fernanda Pérez" autocomplete="name" maxlength="80">
+    <div class="row2">
+      <div>
+        <label for="month">Mes</label>
+        <select id="month"></select>
+      </div>
+      <div>
+        <label for="day">Día</label>
+        <input type="number" id="day" placeholder="Día" min="1" max="31" inputmode="numeric">
+      </div>
     </div>
+    <label for="whatsapp">WhatsApp</label>
+    <input type="tel" id="whatsapp" placeholder="300 123 4567" inputmode="tel" autocomplete="tel">
+    <p class="hint">Celular de Colombia (10 dígitos) o con indicativo de país (ej.: +57 300 123 4567). Opcional.</p>
+    <div class="error-msg" id="formError"></div>
+    <button class="btn-primary" id="btnSave">Guardar datos</button>
+    <button class="btn-ghost" data-close>Cerrar</button>
+  </div>
 </div>
+
+<!-- MODAL: FELICITACIÓN -->
+<div class="modal" id="waModal" role="dialog" aria-modal="true" aria-labelledby="waTitle">
+  <div class="modal-content">
+    <h2 id="waTitle">Felicitación para el grupo</h2>
+    <div class="msg-preview" id="waPreview"></div>
+    <p class="hint" style="margin:0 0 14px">WhatsApp no permite dejar escrito un mensaje dentro de un enlace de invitación a grupo. Por eso el mensaje se copia y, al abrir el grupo, solo tienes que mantener presionado y pegar.</p>
+    <button class="wa-btn" id="btnWaCopyOpen" style="width:100%;justify-content:center">Copiar mensaje y abrir el grupo</button>
+    <button class="btn-ghost" id="btnWaShare">Compartir con otra app o chat…</button>
+    <button class="btn-ghost" data-close>Cerrar</button>
+  </div>
+</div>
+
+<!-- MODAL: NOTIFICACIONES -->
+<div class="modal" id="notifModal" role="dialog" aria-modal="true" aria-labelledby="notifTitle">
+  <div class="modal-content">
+    <h2 id="notifTitle">Notificaciones</h2>
+    <div class="status" id="notifStatus">Revisando…</div>
+    <button class="btn-primary" id="btnEnableNotif">Activar notificaciones</button>
+    <button class="btn-ghost" id="btnTestNotif">Probar notificación en este equipo</button>
+    <button class="btn-ghost hidden" id="btnCopyToken">Copiar identificador del equipo (para pruebas)</button>
+    <button class="btn-ghost" data-close>Cerrar</button>
+  </div>
+</div>
+
+<!-- MODAL: INSTALAR EN IPHONE -->
+<div class="modal" id="iosModal" role="dialog" aria-modal="true" aria-labelledby="iosTitle">
+  <div class="modal-content">
+    <h2 id="iosTitle">Instalar en iPhone</h2>
+    <ol class="steps">
+      <li>Abre esta página en <b>Safari</b>.</li>
+      <li>Toca el botón <b>Compartir</b> (cuadro con flecha hacia arriba).</li>
+      <li>Elige <b>Agregar a pantalla de inicio</b> y luego <b>Agregar</b>.</li>
+      <li>Abre la app desde el ícono y activa las notificaciones con la campana 🔔.</li>
+    </ol>
+    <p class="hint" style="margin:8px 0 14px">En iPhone las notificaciones push solo funcionan con la app instalada y iOS 16.4 o superior.</p>
+    <button class="btn-primary" data-close>Entendido</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
 
 <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-    import { getFirestore, collection, addDoc, onSnapshot, doc, deleteDoc, updateDoc } 
-    from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, addDoc, onSnapshot, doc, deleteDoc, updateDoc, setDoc, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { getMessaging, getToken, onMessage, isSupported } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging.js";
 
-    const firebaseConfig = {
-        apiKey: "AIzaSyDmk2mpWvlR8NbZicA7alTh7XFZw1KCtjA",
-        authDomain: "cumple-mba.firebaseapp.com",
-        projectId: "cumple-mba",
-        storageBucket: "cumple-mba.firebasestorage.app",
-        messagingSenderId: "34399858328",
-        appId: "1:34399858328:web:45f1925353e3348e396aed",
-        measurementId: "G-93RP7XSQYX"
-    };
+/* ================== CONFIGURACIÓN ================== */
+const APP_VERSION = 'v2.0.0';
+// Clave pública Web Push: Consola Firebase → Configuración del proyecto → Cloud Messaging → Certificados push web → Generar par de claves
+const VAPID_KEY = 'PEGA_AQUI_TU_CLAVE_VAPID';
+const WA_GROUP_URL = 'https://chat.whatsapp.com/EQef79fWMcu6WmbTq1GQM8?s=cl&p=a&iam=2';
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const colRef = collection(db, "cumpleaños"); 
-    const months = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
-    let timerInterval = null;
+const firebaseConfig = {
+  apiKey: "AIzaSyDmk2mpWvlR8NbZicA7alTh7XFZw1KCtjA",
+  authDomain: "cumple-mba.firebaseapp.com",
+  projectId: "cumple-mba",
+  storageBucket: "cumple-mba.firebasestorage.app",
+  messagingSenderId: "34399858328",
+  appId: "1:34399858328:web:45f1925353e3348e396aed",
+  measurementId: "G-93RP7XSQYX"
+};
 
-    function initGrid() {
-        const grid = document.getElementById('calendarGrid');
-        grid.innerHTML = '';
-        months.forEach((m, i) => {
-            grid.innerHTML += `<div class="month-card" id="month-${i}"><div class="month-name">${m}</div><div class="list"></div></div>`;
-        });
-    }
+const app = initializeApp(firebaseConfig);
+let db;
+try { db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }); }
+catch { db = initializeFirestore(app, {}); }
+const COL = "cumpleaños";
+const colRef = collection(db, COL);
 
-    onSnapshot(colRef, (snapshot) => {
-        initGrid();
-        let bdays = [];
-        snapshot.forEach(d => { bdays.push({...d.data(), id: d.id}); });
+const MONTHS = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const DAYS_IN = [31,29,31,30,31,30,31,31,30,31,30,31];
+const $ = (id) => document.getElementById(id);
+const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
 
-        // Ordenar y renderizar
-        bdays.sort((a, b) => a.day - b.day);
-        bdays.forEach(data => renderPerson(data));
-        
-        // Actualizar Dashboard
-        updateDashboard(bdays);
-    });
+let bdays = [];
+let byId = new Map();
+let filterMonth = sessionStorage.getItem('mes') ?? 'all';
+let query = '';
+let timerInterval = null;
+let swReg = null;
+let deferredPrompt = null;
 
-    function renderPerson(data) {
-        const list = document.querySelector(`#month-${data.month} .list`);
-        if(!list) return;
-        const initials = data.name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0,2);
-        const div = document.createElement('div');
-        div.className = 'person-row';
-        div.innerHTML = `
-            <div class="avatar">${initials}</div>
-            <div style="flex:1">
-                <div style="font-size:0.8rem; font-weight:500;">${data.name}</div>
-                <div style="font-size:0.65rem; color:var(--gold)">${data.day} de ${months[data.month]}</div>
-            </div>
-            <div class="actions">
-                <button class="btn-icon btn-edit" onclick="editEntry('${data.id}', '${data.name}', ${data.month}, ${data.day})">✎</button>
-                <button class="btn-icon btn-delete" onclick="deleteEntry('${data.id}')">✕</button>
-            </div>`;
-        list.appendChild(div);
-    }
+$('anio').textContent = new Date().getFullYear();
+$('ver').textContent = APP_VERSION;
 
-    function updateDashboard(bdays) {
-        const now = new Date();
-        const currentMonth = now.getMonth();
-        const currentDate = now.getDate();
+/* ================== UTILIDADES ================== */
+function toast(msg, ms = 3200) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), ms);
+}
+const firstName = (n) => (n || '').trim().split(/\s+/)[0] || n;
+const initials = (n) => (n || '?').trim().split(/\s+/).filter(Boolean).map((p) => p[0]).join('').toUpperCase().slice(0, 2);
+const isToday = (b, now = new Date()) => b.month === now.getMonth() && b.day === now.getDate();
+const todayKey = (d = new Date()) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
 
-        // 1. Total
-        document.getElementById('countTotal').innerText = bdays.length;
+// Normaliza números: 10 dígitos que empiezan por 3 → Colombia (+57)
+function normalizarWhatsapp(raw) {
+  if (!raw) return '';
+  let d = String(raw).replace(/\D/g, '');
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.length === 10 && d.startsWith('3')) d = '57' + d;
+  return d;
+}
+const formatearWhatsapp = (d) => d ? (d.startsWith('57') && d.length === 12 ? `+57 ${d.slice(2,5)} ${d.slice(5,8)} ${d.slice(8)}` : '+' + d) : '';
 
-        // 2. Mes Actual
-        document.getElementById('currentMonthName').innerText = `Cumpleaños en ${months[currentMonth]}`;
-        const mesCount = bdays.filter(b => b.month === currentMonth).length;
-        document.getElementById('countMonth').innerText = mesCount;
+function mensajeFelicitacion(personas) {
+  const nombres = personas.map((p) => firstName(p.name));
+  const quien = nombres.length === 1 ? nombres[0] : nombres.slice(0, -1).join(', ') + ' y ' + nombres.at(-1);
+  const plural = nombres.length > 1;
+  return `🎉🎂 ¡Feliz cumpleaños, ${quien}! 🎂🎉\n\n` +
+    `De parte de todo el grupo de la Maestría en Administración de la IUB, ${plural ? 'les' : 'te'} deseamos un día lleno de alegría ` +
+    `y un nuevo año de vida con salud, éxitos y muchas metas cumplidas. ¡Que ${plural ? 'lo disfruten' : 'lo disfrutes'} al máximo! 🥳🎈`;
+}
+function mensajePrivado(p) {
+  return `🎉 ¡Feliz cumpleaños, ${firstName(p.name)}! 🎂\nTe deseo un día increíble y un año lleno de éxitos. ¡Un abrazo de parte del grupo del MBA IUB! 🥳`;
+}
 
-        // 3. Hoy
-        const cumplenHoy = bdays.filter(b => b.month === currentMonth && b.day === currentDate);
-        const todayWidget = document.getElementById('todayWidget');
-        if(cumplenHoy.length > 0) {
-            document.getElementById('todayName').innerText = cumplenHoy.map(b => b.name).join(', ');
-            todayWidget.classList.add('birthday-today');
-        } else {
-            document.getElementById('todayName').innerText = "Nadie cumple hoy";
-            todayWidget.classList.remove('birthday-today');
+/* ================== RED / SIN CONEXIÓN ================== */
+const syncOnline = () => $('offlineBar').classList.toggle('hidden', navigator.onLine);
+addEventListener('online', syncOnline); addEventListener('offline', syncOnline); syncOnline();
+
+/* ================== MESES (chips y select) ================== */
+$('month').innerHTML = MONTHS.map((m, i) => `<option value="${i}">${m}</option>`).join('');
+
+function renderChips() {
+  const counts = Array(12).fill(0); bdays.forEach((b) => counts[b.month]++);
+  const cur = new Date().getMonth();
+  const html = [`<button class="chip ${filterMonth === 'all' ? 'active' : ''}" data-m="all" role="tab">Todos <span class="n">${bdays.length}</span></button>`]
+    .concat(MONTHS.map((m, i) => `<button class="chip ${String(filterMonth) === String(i) ? 'active' : ''}" data-m="${i}" role="tab">${i === cur ? '● ' : ''}${m.slice(0,3)} <span class="n">${counts[i]}</span></button>`));
+  $('chips').innerHTML = html.join('');
+}
+$('chips').addEventListener('click', (e) => {
+  const c = e.target.closest('.chip'); if (!c) return;
+  filterMonth = c.dataset.m; sessionStorage.setItem('mes', filterMonth);
+  renderChips(); renderGrid();
+});
+$('q').addEventListener('input', (e) => { query = e.target.value.trim().toLowerCase(); renderGrid(); });
+
+/* ================== CALENDARIO ================== */
+function renderGrid() {
+  const grid = $('calendarGrid'); grid.innerHTML = '';
+  const now = new Date(); const cur = now.getMonth();
+  const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const q = norm(query);
+  // En celular empieza por el mes actual
+  const orden = [...Array(12).keys()].map((k) => (k + cur) % 12);
+  let visibles = 0;
+  for (const i of orden) {
+    if (filterMonth !== 'all' && String(filterMonth) !== String(i)) continue;
+    const gente = bdays.filter((b) => b.month === i && (!q || norm(b.name).includes(q))).sort((a, b) => a.day - b.day);
+    if (q && !gente.length) continue;
+    visibles++;
+    const card = document.createElement('section');
+    card.className = 'month-card' + (i === cur ? ' current' : '');
+    const head = document.createElement('div'); head.className = 'month-name';
+    head.innerHTML = `<span></span><small></small>`;
+    head.firstChild.textContent = MONTHS[i] + (i === cur ? ' · este mes' : '');
+    head.lastChild.textContent = gente.length ? `${gente.length} ${gente.length === 1 ? 'cumpleaños' : 'cumpleaños'}` : '';
+    card.appendChild(head);
+    if (!gente.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'Sin cumpleaños registrados'; card.appendChild(e); }
+    gente.forEach((p) => card.appendChild(personRow(p, now)));
+    grid.appendChild(card);
+  }
+  if (!visibles) grid.innerHTML = '<div class="empty">No hay resultados para tu búsqueda.</div>';
+}
+
+function personRow(p, now) {
+  const row = document.createElement('div');
+  row.className = 'person-row' + (isToday(p, now) ? ' today' : '');
+  row.innerHTML = `<div class="avatar"></div><div class="p-info"><div class="p-name"></div><div class="p-date"></div></div><div class="actions"></div>`;
+  row.querySelector('.avatar').textContent = initials(p.name);
+  row.querySelector('.p-name').textContent = p.name;
+  row.querySelector('.p-date').textContent = `${p.day} de ${MONTHS[p.month]}${isToday(p, now) ? ' · ¡HOY! 🎂' : ''}`;
+  if (p.whatsapp) row.querySelector('.p-name').title = formatearWhatsapp(p.whatsapp);
+  const acts = row.querySelector('.actions');
+  if (p.whatsapp) acts.insertAdjacentHTML('beforeend', `<button class="btn-icon btn-wa" data-act="wa" data-id="${p.id}" aria-label="Escribir por WhatsApp" title="Escribir por WhatsApp">${WA_ICON}</button>`);
+  acts.insertAdjacentHTML('beforeend', `<button class="btn-icon btn-edit" data-act="edit" data-id="${p.id}" aria-label="Editar" title="Editar">✎</button><button class="btn-icon btn-delete" data-act="del" data-id="${p.id}" aria-label="Eliminar" title="Eliminar">✕</button>`);
+  return row;
+}
+
+$('calendarGrid').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const p = byId.get(b.dataset.id); if (!p) return;
+  if (b.dataset.act === 'edit') openForm(p);
+  if (b.dataset.act === 'wa') abrirPrivado(p);
+  if (b.dataset.act === 'del' && confirm(`¿Eliminar a ${p.name}?`)) {
+    try { await deleteDoc(doc(db, COL, p.id)); toast('Registro eliminado'); } catch (err) { toast('No se pudo eliminar: ' + err.message); }
+  }
+});
+
+/* ================== DATOS EN TIEMPO REAL ================== */
+const slowTimer = setTimeout(() => { if (!bdays.length) $('nextPersonName').textContent = 'Los datos están tardando… revisa tu conexión.'; }, 8000);
+onSnapshot(colRef, (snap) => {
+  clearTimeout(slowTimer);
+  bdays = []; byId = new Map();
+  snap.forEach((d) => { const x = { ...d.data(), id: d.id }; x.month = Number(x.month); x.day = Number(x.day); bdays.push(x); byId.set(x.id, x); });
+  renderChips(); renderGrid(); updateDashboard(); guardarCopiaParaAvisos(); avisoLocalDelDia();
+}, (err) => {
+  console.error(err);
+  $('nextPersonName').textContent = 'No se pudieron leer los datos: ' + (err.code === 'permission-denied' ? 'permiso denegado (revisa las reglas de Firestore).' : err.message);
+});
+
+function updateDashboard() {
+  const now = new Date(); const cm = now.getMonth();
+  $('countTotal').textContent = bdays.length;
+  $('currentMonthName').textContent = `Cumpleaños en ${MONTHS[cm]}`;
+  $('countMonth').textContent = bdays.filter((b) => b.month === cm).length;
+
+  const hoy = bdays.filter((b) => isToday(b, now));
+  $('todayWidget').classList.toggle('birthday-today', hoy.length > 0);
+  $('todayName').textContent = hoy.length ? hoy.map((b) => b.name).join(', ') : 'Nadie cumple hoy';
+  $('todaySub').textContent = hoy.length ? '¡Felicítalos! 🥳' : 'Revisa el próximo 🎈';
+  renderBanner(hoy);
+
+  clearInterval(timerInterval);
+  if (!bdays.length) { $('countdown').textContent = '--'; $('nextPersonName').textContent = 'Aún no hay registros'; return; }
+  const calc = () => {
+    const t = new Date();
+    const lista = bdays.map((b) => {
+      let d = new Date(t.getFullYear(), b.month, b.day);
+      if (b.month === 1 && b.day === 29 && d.getMonth() !== 1) d = new Date(t.getFullYear(), 1, 28); // 29 de feb en año no bisiesto
+      if (d < t && !isToday(b, t)) d.setFullYear(t.getFullYear() + 1);
+      return { ...b, full: d };
+    }).sort((a, b) => a.full - b.full);
+    const next = lista[0];
+    const mismos = lista.filter((x) => +x.full === +next.full).map((x) => x.name).join(', ');
+    $('nextPersonName').textContent = `Cumpleaños de ${mismos}`;
+    const diff = next.full - t;
+    if (isToday(next, t)) { $('countdown').textContent = '¡HOY! 🎂'; $('nextLabel').textContent = 'Cumpleaños de hoy'; return; }
+    $('nextLabel').textContent = 'Próximo cumpleaños';
+    const d = Math.floor(diff / 864e5), h = Math.floor(diff / 36e5) % 24, m = Math.floor(diff / 6e4) % 60, s = Math.floor(diff / 1e3) % 60;
+    $('countdown').textContent = `${d}d ${h}h ${m}m ${s}s`;
+  };
+  calc(); timerInterval = setInterval(calc, 1000);
+}
+
+/* ================== WHATSAPP ================== */
+function renderBanner(hoy) {
+  const banner = $('bdayBanner');
+  if (!hoy.length) { banner.classList.add('hidden'); return; }
+  banner.classList.remove('hidden');
+  $('bannerTitle').textContent = `🎉 Hoy ${hoy.length > 1 ? 'cumplen' : 'cumple'} años: ${hoy.map((b) => b.name).join(', ')}`;
+  const cont = $('waPrivados'); cont.innerHTML = '';
+  hoy.filter((p) => p.whatsapp).forEach((p) => {
+    const b = document.createElement('button'); b.className = 'wa-mini';
+    b.innerHTML = WA_ICON.replace('<svg', '<svg width="14" height="14"') + '<span></span>';
+    b.querySelector('span').textContent = `Escribirle a ${firstName(p.name)}`;
+    b.onclick = () => abrirPrivado(p);
+    cont.appendChild(b);
+  });
+}
+
+function abrirFelicitacionGrupo() {
+  const hoy = bdays.filter((b) => isToday(b));
+  if (!hoy.length) { toast('Hoy no hay cumpleaños registrados'); return; }
+  $('waPreview').textContent = mensajeFelicitacion(hoy);
+  openModal('waModal');
+}
+$('btnWaGroup').onclick = abrirFelicitacionGrupo;
+
+async function copiar(texto) {
+  try { await navigator.clipboard.writeText(texto); return true; }
+  catch {
+    const ta = document.createElement('textarea'); ta.value = texto; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok;
+  }
+}
+$('btnWaCopyOpen').onclick = async () => {
+  const ok = await copiar($('waPreview').textContent);
+  toast(ok ? '✅ Mensaje copiado. En el grupo, mantén presionado y elige "Pegar".' : 'No se pudo copiar; selecciona el texto manualmente.', 5000);
+  setTimeout(() => window.open(WA_GROUP_URL, '_blank', 'noopener'), 350);
+};
+$('btnWaShare').onclick = async () => {
+  const text = $('waPreview').textContent;
+  if (navigator.share) { try { await navigator.share({ text }); } catch {} }
+  else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+};
+function abrirPrivado(p) {
+  window.open(`https://wa.me/${p.whatsapp}?text=${encodeURIComponent(mensajePrivado(p))}`, '_blank', 'noopener');
+}
+
+/* ================== FORMULARIO ================== */
+function openForm(p) {
+  $('formError').textContent = '';
+  $('modalTitle').textContent = p ? 'Editar compañero' : 'Agregar compañero';
+  $('editId').value = p?.id || '';
+  $('name').value = p?.name || '';
+  $('month').value = p ? p.month : new Date().getMonth();
+  $('day').value = p?.day || '';
+  $('whatsapp').value = p?.whatsapp ? formatearWhatsapp(p.whatsapp) : '';
+  openModal('formModal');
+  setTimeout(() => $('name').focus(), 120);
+}
+$('fab').onclick = () => openForm();
+
+$('btnSave').onclick = async () => {
+  const id = $('editId').value;
+  const name = $('name').value.trim().replace(/\s+/g, ' ');
+  const month = parseInt($('month').value, 10);
+  const day = parseInt($('day').value, 10);
+  const whatsapp = normalizarWhatsapp($('whatsapp').value);
+  const err = $('formError');
+  if (name.length < 3) return (err.textContent = 'Escribe el nombre completo.');
+  if (!day || day < 1 || day > DAYS_IN[month]) return (err.textContent = `${MONTHS[month]} tiene máximo ${DAYS_IN[month]} días.`);
+  if ($('whatsapp').value.trim() && (whatsapp.length < 10 || whatsapp.length > 15)) return (err.textContent = 'El número de WhatsApp no es válido.');
+  err.textContent = '';
+  const btn = $('btnSave'); btn.disabled = true; btn.textContent = 'Guardando…';
+  const data = { name, month, day, whatsapp };
+  const op = id ? updateDoc(doc(db, COL, id), data) : addDoc(colRef, data);
+  try {
+    // Sin señal la promesa no termina: a los 5 s se da por guardado en el equipo
+    const r = await Promise.race([op.then(() => 'ok'), new Promise((res) => setTimeout(() => res('local'), 5000))]);
+    toast(r === 'ok' ? '✅ Datos guardados' : '💾 Guardado en el equipo; se enviará al volver la señal');
+    closeModals();
+  } catch (e) { err.textContent = 'Error: ' + e.message; }
+  finally { btn.disabled = false; btn.textContent = 'Guardar datos'; }
+};
+
+/* ================== MODALES ================== */
+function openModal(id) { $(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeModals() { document.querySelectorAll('.modal.open').forEach((m) => m.classList.remove('open')); document.body.style.overflow = ''; }
+document.querySelectorAll('.modal').forEach((m) => m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('[data-close]')) closeModals(); }));
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModals(); });
+
+/* ================== SERVICE WORKER Y ACTUALIZACIÓN ================== */
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').then((reg) => {
+    swReg = reg;
+    if (reg.waiting) $('updateDot').classList.remove('hidden');
+    reg.addEventListener('updatefound', () => {
+      const nw = reg.installing;
+      nw?.addEventListener('statechange', () => {
+        if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+          $('updateDot').classList.remove('hidden');
+          toast('Hay una nueva versión. Toca ⟳ para actualizar.', 6000);
         }
+      });
+    });
+    registrarRevisionPeriodica(reg);
+    refrescarEstadoNotif();
+  }).catch((e) => console.warn('SW no registrado', e));
 
-        // 4. Countdown
-        if (bdays.length === 0) return;
-        if(timerInterval) clearInterval(timerInterval);
-        
-        const calc = () => {
-            const timeNow = new Date();
-            let next = bdays.map(b => {
-                let d = new Date(timeNow.getFullYear(), b.month, b.day);
-                if (d < timeNow && !(d.getMonth() === timeNow.getMonth() && d.getDate() === timeNow.getDate())) {
-                    d.setFullYear(timeNow.getFullYear() + 1);
-                }
-                return { ...b, full: d };
-            }).sort((a, b) => a.full - b.full)[0];
+  let recargando = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!recargando) { recargando = true; location.reload(); } });
+  navigator.serviceWorker.addEventListener('message', (e) => { if (e.data?.tipo === 'abrir-felicitar') abrirFelicitacionGrupo(); });
+}
 
-            document.getElementById('nextPersonName').innerText = `Es el cumpleaños de ${next.name}`;
-            const diff = next.full - new Date();
-            if(diff <= 0) {
-                document.getElementById('countdown').innerText = "¡FELIZ CUMPLEAÑOS!";
-                return;
-            }
-            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-            const mins = Math.floor((diff / 1000 / 60) % 60);
-            const secs = Math.floor((diff / 1000) % 60);
-            document.getElementById('countdown').innerText = `${days}d ${hours}h ${mins}m ${secs}s`;
-        };
-        calc();
-        timerInterval = setInterval(calc, 1000);
+$('btnUpdate').onclick = async () => {
+  const btn = $('btnUpdate'); btn.disabled = true; toast('Buscando actualizaciones…');
+  try {
+    if (!swReg) { location.reload(); return; }
+    await swReg.update();
+    if (swReg.waiting) { swReg.waiting.postMessage('SKIP_WAITING'); return; } // recarga al cambiar de controlador
+    if (swReg.installing) {
+      await new Promise((r) => swReg.installing.addEventListener('statechange', function f() { if (this.state === 'installed') r(); }));
+      if (swReg.waiting) { swReg.waiting.postMessage('SKIP_WAITING'); return; }
     }
+    // Sin versión nueva: limpiar caché de la app y recargar
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((k) => k.startsWith('cumple-shell-') || k === 'cumple-runtime').map((k) => caches.delete(k)));
+    toast('Caché limpiada. Recargando…'); setTimeout(() => location.reload(), 700);
+  } catch (e) { toast('No se pudo actualizar: ' + e.message); }
+  finally { btn.disabled = false; }
+};
 
-    // --- ACCIONES FORMULARIO ---
-    window.saveData = async () => {
-        const id = document.getElementById('editId').value;
-        const name = document.getElementById('name').value.trim();
-        const month = parseInt(document.getElementById('month').value);
-        const day = parseInt(document.getElementById('day').value);
+/* ================== INSTALACIÓN ================== */
+const esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const instalada = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
-        if (!name || !day) return alert("Completa los datos");
-        const btn = document.getElementById('btnSave');
-        btn.disabled = true; btn.innerText = "Procesando...";
+addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault(); deferredPrompt = e;
+  $('btnInstall').classList.remove('hidden');
+  if (!localStorage.getItem('installHint')) { toast('📲 Puedes instalar la app con el botón ⬇', 5000); localStorage.setItem('installHint', '1'); }
+});
+addEventListener('appinstalled', () => { $('btnInstall').classList.add('hidden'); deferredPrompt = null; toast('✅ App instalada'); });
+if (esIOS && !instalada()) $('btnInstall').classList.remove('hidden');
 
-        try {
-            if (id) { await updateDoc(doc(db, "cumpleaños", id), { name, month, day }); }
-            else { await addDoc(colRef, { name, month, day }); }
-            closeModal();
-        } catch (e) { alert("Error: " + e.message); }
-        finally { btn.disabled = false; btn.innerText = "Guardar Datos"; }
-    };
+$('btnInstall').onclick = async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') $('btnInstall').classList.add('hidden');
+    deferredPrompt = null;
+  } else if (esIOS) openModal('iosModal');
+  else toast('Usa el menú del navegador → "Instalar aplicación"');
+};
 
-    window.deleteEntry = async (id) => { if(confirm("¿Eliminar registro?")) await deleteDoc(doc(db, "cumpleaños", id)); };
-    window.editEntry = (id, n, m, d) => {
-        document.getElementById('editId').value = id;
-        document.getElementById('name').value = n;
-        document.getElementById('month').value = m;
-        document.getElementById('day').value = d;
-        document.getElementById('formModal').style.display = 'flex';
-    };
-    window.openModal = () => {
-        document.getElementById('editId').value = '';
-        document.getElementById('name').value = '';
-        document.getElementById('day').value = '';
-        document.getElementById('formModal').style.display = 'flex';
-    };
-    window.closeModal = () => document.getElementById('formModal').style.display = 'none';
+/* ================== NOTIFICACIONES ================== */
+let messaging = null; let fcmToken = localStorage.getItem('fcmToken') || '';
+
+async function refrescarEstadoNotif() {
+  const st = $('notifStatus'); const dot = $('notifDot');
+  if (!('Notification' in window)) {
+    st.innerHTML = esIOS && !instalada()
+      ? 'En iPhone primero instala la app en la pantalla de inicio (botón ⬇) y ábrela desde el ícono.'
+      : 'Este navegador no permite notificaciones.';
+    $('btnEnableNotif').classList.add('hidden'); return;
+  }
+  const p = Notification.permission;
+  dot.classList.toggle('hidden', p === 'granted');
+  if (p === 'granted') {
+    st.innerHTML = fcmToken
+      ? '✅ Notificaciones activas. Recibirás el aviso el día del cumpleaños aunque la app esté cerrada.'
+      : '✅ Permiso concedido. Avisos locales activos' + (VAPID_KEY.startsWith('PEGA') ? ' (las notificaciones push del servidor aún no están configuradas).' : '; registrando el equipo para push…');
+    $('btnEnableNotif').textContent = 'Volver a registrar este equipo';
+  } else if (p === 'denied') {
+    st.innerHTML = '🚫 Bloqueaste las notificaciones. Actívalas desde la configuración del sitio en tu navegador (ícono del candado) y vuelve a intentar.';
+  } else {
+    st.innerHTML = 'Activa las notificaciones para recibir un aviso cada vez que un compañero cumpla años, incluso con la app cerrada.';
+  }
+  $('btnCopyToken').classList.toggle('hidden', !fcmToken);
+}
+
+async function activarNotificaciones() {
+  if (!('Notification' in window)) { refrescarEstadoNotif(); return; }
+  const p = await Notification.requestPermission();
+  if (p !== 'granted') { refrescarEstadoNotif(); return; }
+  await registrarPush();
+  refrescarEstadoNotif();
+  avisoLocalDelDia(true);
+}
+
+async function registrarPush() {
+  if (VAPID_KEY.startsWith('PEGA')) { console.warn('Falta VAPID_KEY: push del servidor desactivado'); return; }
+  try {
+    if (!(await isSupported())) { toast('Este navegador no admite push de Firebase; quedan los avisos locales.'); return; }
+    const reg = swReg || await navigator.serviceWorker.ready;
+    messaging = messaging || getMessaging(app);
+    const token = await getToken(messaging, { vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
+    if (!token) return;
+    fcmToken = token; localStorage.setItem('fcmToken', token);
+    await Promise.race([
+      setDoc(doc(db, 'tokens', token), { token, actualizado: serverTimestamp(), plataforma: navigator.userAgent.slice(0, 150), instalada: instalada() }, { merge: true }),
+      new Promise((r) => setTimeout(r, 5000))
+    ]);
+    toast('🔔 Equipo registrado para notificaciones push');
+    // Con la app abierta, FCM no muestra el aviso solo: lo mostramos nosotros
+    onMessage(messaging, (payload) => {
+      const n = payload.notification || payload.data || {};
+      reg.showNotification(n.title || 'Cumpleaños MBA', { body: n.body || '', icon: 'icons/icon-192.png', badge: 'icons/badge.png', data: { url: './?felicitar=1' } });
+    });
+  } catch (e) { console.error(e); toast('No se pudo registrar push: ' + e.message, 6000); }
+}
+
+// Aviso local: al abrir la app, una vez por día, si alguien cumple hoy
+async function avisoLocalDelDia(forzar = false) {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  const hoy = bdays.filter((b) => isToday(b)); if (!hoy.length) return;
+  const k = todayKey(); if (!forzar && localStorage.getItem('avisoLocal') === k) return;
+  localStorage.setItem('avisoLocal', k);
+  const reg = swReg || await navigator.serviceWorker?.ready;
+  reg?.showNotification('🎂 ¡Hoy hay cumpleaños en el MBA!', {
+    body: `${hoy.map((b) => b.name).join(', ')}. Toca para felicitar por WhatsApp.`,
+    icon: 'icons/icon-192.png', badge: 'icons/badge.png', tag: 'cumple-' + k, data: { url: './?felicitar=1' }
+  });
+}
+
+// Copia de los datos para que el SW pueda revisar sin abrir la app (Periodic Background Sync)
+async function guardarCopiaParaAvisos() {
+  try {
+    const c = await caches.open('cumple-data');
+    await c.put('./__cumples.json', new Response(JSON.stringify(bdays.map(({ name, month, day }) => ({ name, month, day }))), { headers: { 'Content-Type': 'application/json' } }));
+  } catch {}
+}
+async function registrarRevisionPeriodica(reg) {
+  try {
+    if (!('periodicSync' in reg)) return;
+    const st = await navigator.permissions.query({ name: 'periodic-background-sync' });
+    if (st.state === 'granted') await reg.periodicSync.register('cumple-check', { minInterval: 12 * 60 * 60 * 1000 });
+  } catch {}
+}
+
+$('btnNotif').onclick = () => { refrescarEstadoNotif(); openModal('notifModal'); };
+$('btnEnableNotif').onclick = activarNotificaciones;
+$('btnTestNotif').onclick = async () => {
+  if (!('Notification' in window) || Notification.permission !== 'granted') { toast('Primero activa las notificaciones'); return; }
+  const reg = swReg || await navigator.serviceWorker.ready;
+  reg.showNotification('🎂 Prueba de notificación', { body: 'Así te llegará el aviso de cumpleaños.', icon: 'icons/icon-192.png', badge: 'icons/badge.png', data: { url: './' } });
+};
+$('btnCopyToken').onclick = async () => { if (await copiar(fcmToken)) toast('Identificador copiado'); };
+// Si ya dio permiso, renovar el registro push en segundo plano (los tokens pueden cambiar)
+if ('Notification' in window && Notification.permission === 'granted') navigator.serviceWorker?.ready.then(registrarPush);
+
+/* ================== ACCESOS DESDE URL ================== */
+const params = new URLSearchParams(location.search);
+if (params.get('accion') === 'agregar') setTimeout(() => openForm(), 300);
+if (params.get('felicitar')) { const wait = setInterval(() => { if (bdays.length) { clearInterval(wait); abrirFelicitacionGrupo(); } }, 300); setTimeout(() => clearInterval(wait), 10000); }
+if (params.toString()) history.replaceState(null, '', location.pathname);
+
+// Al volver a la app, refrescar el tablero (por si cambió el día)
+document.addEventListener('visibilitychange', () => { if (!document.hidden && bdays.length) { updateDashboard(); renderGrid(); avisoLocalDelDia(); } });
 </script>
 </body>
 </html>

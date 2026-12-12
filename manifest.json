@@ -1,0 +1,24 @@
+{
+  "name": "Cumpleaños MBA · IUB",
+  "short_name": "Cumples IUB",
+  "description": "Calendario de cumpleaños del grupo de la Maestría en Administración de la IUB, con recordatorios y felicitaciones por WhatsApp.",
+  "id": "./",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#051121",
+  "theme_color": "#0B1F3A",
+  "lang": "es-CO",
+  "categories": ["education", "productivity", "social"],
+  "icons": [
+    { "src": "icons/icon-96.png", "sizes": "96x96", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Agregar compañero", "short_name": "Agregar", "url": "./?accion=agregar", "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96" }] }
+  ]
+}
